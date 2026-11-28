@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يوسف | مصمم مواقع للمحلات والمطاعم</title>
+<meta name="description" content="بعمل مواقع منيو، ومتاجر أونلاين بالطلب على واتساب، وصفحات تعريفية للمحلات والعيادات.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d1117'/%3E%3Ctext x='32' y='46' font-size='38' font-weight='bold' text-anchor='middle' fill='%23e0b25c' font-family='Arial'%3EY%3C/text%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #0d1117; color: #eae7df;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.7;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1050px; margin: 0 auto; padding: 0 24px; }
+
+  /* الهيدر */
+  .nav {
+    position: sticky; top: 0; z-index: 10; background: rgba(13,17,23,.92); backdrop-filter: blur(6px);
+    border-bottom: 1px solid #21262d;
+  }
+  .nav .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; padding-bottom: 16px; }
+  .brand { font-weight: 800; font-size: 20px; letter-spacing: 1px; }
+  .brand span { color: #e0b25c; }
+  .nav-links { display: flex; gap: 24px; font-size: 15px; color: #9aa4b2; }
+  .nav-links a:hover { color: #fff; }
+
+  /* البانر */
+  .hero { text-align: center; padding: 90px 0 70px; background: radial-gradient(circle at 50% 0%, #1b2432 0%, #0d1117 65%); }
+  .hero small { color: #e0b25c; letter-spacing: 3px; font-size: 13px; }
+  .hero h1 { font-size: 42px; line-height: 1.35; margin: 14px 0; font-weight: 800; }
+  .hero h1 em { font-style: normal; color: #e0b25c; }
+  .hero p { color: #9aa4b2; font-size: 18px; max-width: 560px; margin: 0 auto; }
+  .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+  .btn {
+    padding: 13px 30px; border-radius: 10px; font-size: 15px; font-weight: 700; transition: .25s; cursor: pointer; border: 1px solid #e0b25c;
+  }
+  .btn.primary { background: #e0b25c; color: #0d1117; }
+  .btn.primary:hover { background: #f0c777; }
+  .btn.ghost { color: #e0b25c; }
+  .btn.ghost:hover { background: #e0b25c; color: #0d1117; }
+
+  /* الأقسام */
+  section { padding: 64px 0 10px; }
+  .title { font-size: 26px; font-weight: 800; margin-bottom: 8px; }
+  .sub { color: #9aa4b2; margin-bottom: 30px; }
+
+  /* الخدمات */
+  .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .service { background: #151b23; border: 1px solid #21262d; border-radius: 14px; padding: 24px; transition: .3s; }
+  .service:hover { transform: translateY(-6px); border-color: #e0b25c; }
+  .service .ico { font-size: 28px; margin-bottom: 10px; }
+  .service h3 { font-size: 18px; margin-bottom: 6px; }
+  .service p { color: #9aa4b2; font-size: 14.5px; }
+
+  /* المشاريع */
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .project { background: #151b23; border: 1px solid #21262d; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 28px rgba(0,0,0,.45); transition: .3s; }
+  .project:hover { transform: translateY(-8px); box-shadow: 0 22px 40px rgba(0,0,0,.65); }
+  .preview { position: relative; height: 230px; overflow: hidden; background: #1b2432; }
+  .preview iframe {
+    position: absolute; top: 0; right: 0; width: 1100px; height: 800px; border: 0;
+    transform-origin: top right; transform: scale(.3); pointer-events: none; background: #fff;
+  }
+  .project .body { padding: 18px 20px 22px; }
+  .tag { display: inline-block; font-size: 12px; color: #e0b25c; border: 1px solid #3a3320; border-radius: 20px; padding: 1px 12px; margin-bottom: 8px; }
+  .project h3 { font-size: 19px; margin-bottom: 4px; }
+  .project p { color: #9aa4b2; font-size: 14.5px; margin-bottom: 14px; }
+  .project .open { color: #e0b25c; font-weight: 700; font-size: 14px; }
+  .project.soon { opacity: .6; display: flex; align-items: center; justify-content: center; min-height: 330px; text-align: center; border-style: dashed; }
+  .project.soon:hover { transform: none; box-shadow: none; }
+
+  /* الخطوات */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; counter-reset: s; }
+  .step { background: #151b23; border: 1px solid #21262d; border-radius: 14px; padding: 22px; }
+  .step::before { counter-increment: s; content: counter(s); display: inline-flex; width: 34px; height: 34px; border-radius: 50%;
+    background: #e0b25c; color: #0d1117; font-weight: 800; align-items: center; justify-content: center; margin-bottom: 10px; }
+  .step h3 { font-size: 16px; margin-bottom: 4px; }
+  .step p { color: #9aa4b2; font-size: 14px; }
+
+  /* التواصل */
+  .contact { text-align: center; background: #151b23; border: 1px solid #21262d; border-radius: 18px; padding: 48px 24px; margin-top: 64px; }
+  .contact h2 { font-size: 28px; margin-bottom: 8px; }
+  .contact p { color: #9aa4b2; margin-bottom: 24px; }
+  .btn.wa { background: #25d366; color: #0d1117; border-color: #25d366; font-size: 17px; padding: 15px 40px; }
+  .btn.wa:hover { background: #3be07b; }
+
+  footer { text-align: center; color: #6e7681; font-size: 13px; padding: 40px 20px; margin-top: 30px; }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 0 16px; }
+    .nav-links { gap: 14px; font-size: 14px; }
+    .hero { padding: 60px 0 50px; }
+    .hero h1 { font-size: 30px; }
+    .hero p { font-size: 16px; }
+    .preview { height: 200px; }
+    .preview iframe { transform: scale(.26); }
+    .contact { padding: 36px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="wrap">
+    <a href="#top" class="brand">يوسف<span>.</span></a>
+    <div class="nav-links">
+      <a href="#services">الخدمات</a>
+      <a href="#work">أعمالي</a>
+      <a href="#contact">تواصل</a>
+    </div>
+  </div>
+</div>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <small>WEB DEVELOPER</small>
+    <h1>بعمل <em>موقع</em> لمحلك أو كافيهك<br>يخلي الزبون يوصلك بسهولة</h1>
+    <p>منيو أونلاين، ومتجر بالطلب على واتساب، وصفحة تعريفية احترافية، بتصميم يشتغل على الموبايل واللابتوب.</p>
+    <div class="btns">
+      <a class="btn primary" href="#work">شوف أعمالي</a>
+      <a class="btn ghost" href="#contact">كلمني</a>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="title">إيه اللي بعمله؟</div>
+    <div class="sub">حاجات بسيطة وواضحة بتفرق في شغلك.</div>
+    <div class="services">
+      <div class="service">
+        <div class="ico">☕</div>
+        <h3>منيو أونلاين للكافيهات والمطاعم</h3>
+        <p>منيو شيك بالأسعار والصور، الزبون يفتحه بمسح QR أو لينك من غير تحميل أي حاجة.</p>
+      </div>
+      <div class="service">
+        <div class="ico">🛍️</div>
+        <h3>متجر أونلاين بالطلب على واتساب</h3>
+        <p>منتجات، ومقاسات، وسلة، والطلب بيوصلك على واتساب جاهز بكل التفاصيل.</p>
+      </div>
+      <div class="service">
+        <div class="ico">🏥</div>
+        <h3>صفحة تعريفية للمحلات والعيادات</h3>
+        <p>صفحة فيها خدماتك ومواعيدك وعنوانك وأرقام التواصل، تظهر بشكل محترف في أي مكان.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="title">أعمالي</div>
+    <div class="sub">دوس على أي مشروع وجرّبه بنفسك، المعاينة اللي تحت حيّة.</div>
+    <div class="projects">
+
+      <a class="project" href="https://yousefragab0.github.io/cafe-menu/" target="_blank">
+        <div class="preview"><iframe src="https://yousefragab0.github.io/cafe-menu/" loading="lazy" tabindex="-1" title="معاينة منيو الكافيه"></iframe></div>
+        <div class="body">
+          <span class="tag">نموذج</span>
+          <h3>منيو كافيه الصباح</h3>
+          <p>منيو أونلاين بتصميم خشبي دافي، أسعار واضحة وصور ومعلومات التواصل.</p>
+          <span class="open">افتح المشروع ←</span>
+        </div>
+      </a>
+
+      <a class="project" href="https://yousefragab0.github.io/vaerix-store/" target="_blank">
+        <div class="preview"><iframe src="https://yousefragab0.github.io/vaerix-store/" loading="lazy" tabindex="-1" title="معاينة متجر VAERIX"></iframe></div>
+        <div class="body">
+          <span class="tag">نموذج</span>
+          <h3>متجر VÆRIX للملابس</h3>
+          <p>متجر كامل: فلترة وبحث، صفحة منتج بالمقاسات، سلة، مفضلة، والطلب على واتساب.</p>
+          <span class="open">افتح المشروع ←</span>
+        </div>
+      </a>
+
+      <div class="project soon">
+        <div class="body">
+          <h3>المشروع الجاي</h3>
+          <p>صفحة عيادة أو محل، قريباً.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="title">إزاي بنشتغل مع بعض؟</div>
+    <div class="sub">خطوات واضحة من أول كلمة لحد ما موقعك يشتغل.</div>
+    <div class="steps">
+      <div class="step"><h3>تكلمني</h3><p>تقولي نشاطك وإيه اللي محتاجه.</p></div>
+      <div class="step"><h3>أصمم</h3><p>أجهزلك التصميم وأوريهولك قبل الانتهاء.</p></div>
+      <div class="step"><h3>تعدّل</h3><p>أي تعديل تحبه قبل التسليم.</p></div>
+      <div class="step"><h3>أنشر</h3><p>موقعك يشتغل على لينك تبعتّه لزباينك.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="contact" id="contact">
+    <h2>عايز موقع لمحلك؟</h2>
+    <p>ابعتلي رسالة على واتساب وهرد عليك في أقرب وقت.</p>
+    <a class="btn wa" id="wa" href="#" target="_blank">كلمني على واتساب</a>
+  </div>
+</div>
+
+<footer>© 2026 يوسف - جميع الحقوق محفوظة</footer>
+
+<script>
+  // رقم واتساب بتاعك: بالصيغة الدولية من غير + ولا صفر في الأول
+  // مثال: 01012345678 بيبقى 201012345678   (غيّر الرقم ده برقمك قبل النشر)
+  const WHATSAPP_NUMBER = "201000000000";
+
+  const msg = "أهلاً يوسف، شفت أعمالك وعايز أعمل موقع لـ ";
+  document.getElementById("wa").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+</script>
+
+</body>
+</html>
